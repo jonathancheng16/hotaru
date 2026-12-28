@@ -31,7 +31,7 @@ A Chrome extension for sentence mining on web pages, YouTube and Netflix.
 
 <table>
 <tr>
-<td width="42%"><h3>It tracks meanings, not only words</h3>取る has 18 meanings. Learning one doesn't mean you know the other 17.<br><br><a href="docs/sentence-mining.md#if-you-have-mined-before">What is different here →</a></td>
+<td width="42%"><h3>It tracks every meaning, not only the word</h3>取る has 18 meanings. Knowing one doesn't mean you know the word.<br><br>Hotaru keeps each meaning apart. The word stays unfinished until every meaning is known, on a card, or dismissed.<br><br><a href="docs/hotaru-system.md#every-meaning-counts">How Hotaru tracks each meaning →</a></td>
 <td width="58%"><img src="docs/images/mean.png" alt="The popup for 取る: one meaning known, one dismissed, the third about to be clicked"></td>
 </tr>
 <tr>
@@ -43,14 +43,6 @@ A Chrome extension for sentence mining on web pages, YouTube and Netflix.
 <td><img src="docs/images/know.png" alt="A page with new words underlined in blue and a label that says 61% known"></td>
 </tr>
 </table>
-
-## Guide
-
-| Start | Use it | Look it up |
-| --- | --- | --- |
-| [Sentence mining: an overview](docs/sentence-mining-overview.md) | [Mine your first card](docs/sentence-mining.md#mine-your-first-card) | [Shortcuts](docs/sentence-mining.md#keys) |
-| [Install and set up](docs/sentence-mining.md#set-up) | [Choose what to mine](docs/sentence-mining.md#choosing-what-to-mine) | [Your own note type](docs/sentence-mining.md#use-your-own-note-type) |
-| [Bring the words you know](docs/sentence-mining.md#4-tell-hotaru-what-you-know) | [Review in Anki](docs/sentence-mining.md#review-in-anki) | [Troubleshooting](docs/sentence-mining.md#when-something-goes-wrong) |
 
 > [!NOTE]
 > For Japanese, in Chrome 128 or newer, with Anki and the AnkiConnect add-on. Hotaru isn't in the Chrome Web Store.
