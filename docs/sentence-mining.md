@@ -13,10 +13,11 @@ Hotaru (蛍・ほたる) turns a Japanese word you meet on YouTube, on Netflix o
 2. [If you have mined before](#if-you-have-mined-before)
 3. [Set up](#set-up)
 4. [The cards you need](#the-cards-you-need)
-5. [Mine your first card](#mine-your-first-card)
-6. [Review in Anki](#review-in-anki)
-7. [When something goes wrong](#when-something-goes-wrong)
-8. [Keys](#keys)
+5. [Known, learning and new words](#known-learning-and-new-words)
+6. [Mine your first card](#mine-your-first-card)
+7. [Review in Anki](#review-in-anki)
+8. [When something goes wrong](#when-something-goes-wrong)
+9. [Keys](#keys)
 
 ## What sentence mining is
 
@@ -105,7 +106,7 @@ To make sure it all works, go to **Settings > Anki** and press **Send a test car
 
 ### 4. Tell Hotaru what you know
 
-At first every word counts as new, so everything is underlined. Pick whichever fits. The word test is on the setup page, and all of these are in **Settings > Word list**.
+At first every word counts as [new](#known-learning-and-new-words), so everything is underlined. Pick whichever fits. The word test is on the setup page, and all of these are in **Settings > Word list**.
 
 - **You are a beginner:** skip this. Mark words as known when you meet them.
 - **You already know a lot of Japanese:** take the word test, up to 60 words. It suggests how many common words to mark as known in one go.
@@ -199,6 +200,48 @@ Go to **Settings > Anki**, choose your note type, and look at the table that app
 
 Press **Send a test card** afterwards and look at it in Anki.
 
+## Known, learning and new words
+
+Hotaru sorts every word into one of three groups. This is how it decides what to underline and how it works out the percentage it shows for a page or video.
+
+| Group | What it means | Underline |
+| --- | --- | --- |
+| **New** (unknown) | You have done nothing with this word yet. | Blue |
+| **Learning** | You have started on it, but you are not finished. | Amber, or dotted green |
+| **Known** | You understand it when you read or hear it, without looking it up. | None |
+
+You can also **ignore** a word, such as a name. It gets no underline and is not counted.
+
+### The two kinds of learning
+
+Many words have several meanings, and Hotaru keeps track of each one. The popup shows which kind of learning a word is in:
+
+- **Tracking** (amber): some meanings are done and others are not. The popup shows a count, such as "2 of 5".
+- **All in flashcards** (dotted green): every meaning is done, but at least one is still only on a card and not yet known.
+
+A meaning is done when it is on a card or you marked it known. Dismissed meanings are left out of the count, so use Dismiss for rare ones you don't care about.
+
+For example, 取る has many meanings. Make a card for "to take" and the word moves from New to Tracking. Mark or dismiss the others, and it becomes All in flashcards. Once you know the card well, it becomes Known.
+
+### How a word moves between groups
+
+| What happens | The word becomes |
+| --- | --- |
+| You make a card for one of several meanings | Learning (Tracking) |
+| You make a card for its only meaning | Learning (All in flashcards) |
+| Its cards reach 21 days in Anki, and no other meanings are left | Known |
+| You press **Mark all known** in the popup | Known |
+| You make a card with <kbd>E</kbd>, which guesses the meaning | No change until you confirm the guess |
+| You mark it in bulk, with the word test for example | Known. The popup says "Assumed known" |
+
+If you change your mind, point at the word and press the undo arrow beside the meaning. Words marked in bulk can be taken back in **Settings > Word list**.
+
+### What the percentage means
+
+The label in the corner of a page, such as "72% known", counts **known** words only. Learning words are shown separately when you point at the label. A word counts each time it appears. Particles, names and ignored words are left out.
+
+For a video, click the subtitles button at the top right of the player to see the same three numbers.
+
 ## Mine your first card
 
 ### From YouTube or Netflix
@@ -231,14 +274,7 @@ You don't have to mine every unknown word. Common words come back.
 
 For a word you already know, press **Mark all known** in the popup. For a name, press the crossed-out eye to ignore it.
 
-### What the underlines mean
-
-| Underline | The word is |
-| --- | --- |
-| Blue | New |
-| Amber | Partly done: some of its meanings are covered, or you are still learning it |
-| Green, dotted | All in flashcards |
-| None | Known or ignored |
+### If too much is underlined
 
 If a page is covered in blue, go to **Settings > General > Only underline new words ranked** and enter a range, such as 1 to 5,000.
 
