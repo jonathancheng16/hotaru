@@ -80,14 +80,34 @@ To make sure it all works, go to **Settings > Anki** and press **Send a test car
 
 ### 4. Tell Hotaru what you know
 
-At first every word counts as [new](hotaru-system.md#the-three-groups), so everything is underlined. Pick whichever fits. The word test is on the setup page, and all of these are in **Settings > Word list**.
+At first every word counts as [new](hotaru-system.md#the-three-groups), so everything is underlined. Pick whichever fits. You find all of these on the setup page and in **Settings > Word list**.
 
 - **You are a beginner:** skip this. Mark words as known when you meet them.
 - **You already know a lot of Japanese:** take the word test, up to 60 words. It suggests how many common words to mark as known in one go.
-- **You have an Anki deck:** Hotaru reads which words you have studied. It never changes those cards.
-- **You have a list:** choose an Excel, CSV or text file, or paste the text.
+- **You have an Anki deck:** choose **Anki deck**. Words on cards with an interval of 21 days or more come in as known, and other cards you have studied as learning. Cards you never studied are left out, and your deck is never changed.
+- **You have a word list from another app, a textbook or a friend:** see below.
 
-You see the words from a deck or list before anything is saved, and you can undo it later.
+#### Bring in a word list
+
+Your list doesn't need to say known or learning. It only needs one word on each row.
+
+1. Choose **File**, then **Choose a file**, and pick an Excel, CSV or text file. For a short list, choose **Paste text** instead.
+2. Check that Hotaru found the right columns for the word, its reading and its status. Only the word is needed.
+3. Tell Hotaru how well you know the words:
+   - **The file has a status column,** with labels such as "mastered" or "young": set each label to Known, Learning or Leave out.
+   - **It has none:** Hotaru asks "How well do you know these words?"
+
+     | Your answer | What happens |
+     | --- | --- |
+     | I know these | The words come in as known |
+     | I'm still learning these | The words come in as learning |
+     | I'm not sure | Hotaru offers the word test instead |
+
+4. Press **Find these words**, look through the list, and press the button that adds them.
+
+Having a list doesn't mean you know the words on it. If you downloaded it and haven't studied it, choose "I'm not sure" and take the test. Marking a word as known by mistake hides it from you, while a known word left as new costs you one click.
+
+You can take an import back with **Undo**. The exception is a spreadsheet that Hotaru recognizes by itself and offers to **Add these words** right away: that one has no Undo.
 
 ## The cards you need
 

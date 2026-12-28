@@ -20,9 +20,9 @@ You can also **ignore** a word, such as a name. It gets no underline and is not 
 
 Many words have several meanings. Hotaru keeps track of each meaning, not just the word, so a word is not finished because you met it once.
 
-A learning word is in one of two stages:
+A learning word is in one of two stages, and the popup shows which:
 
-- **Some meanings are left** (amber): you have dealt with some meanings but not all. The popup shows a count, such as "2 of 5".
+- **Learning** (amber): you have dealt with some meanings but not all. The popup shows a count, such as "3 of 17".
 - **All in flashcards** (dotted green): no meanings are left, but at least one is still only on a card and not yet known.
 
 A meaning is dealt with when it is on a card or you marked it known. Dismissed meanings are left out of the count, so dismiss rare ones you don't care about.
@@ -34,13 +34,14 @@ For example, 取る has many meanings. Make a card for "to take" and the word mo
 | What happens | The word becomes |
 | --- | --- |
 | You make a card for one of several meanings | Learning (amber) |
-| You make a card for its only meaning | Learning (dotted green) |
+| You make a card for its only meaning | All in flashcards (dotted green) |
 | Its cards reach 21 days in Anki, and no other meanings are left | Known |
 | You press **Mark all known** in the popup | Known |
 | You make a card with <kbd>E</kbd>, which guesses the meaning | No change until you confirm the guess |
-| You mark it in bulk, with the word test for example | Known. The popup says "Assumed known" |
+| You mark it as known in bulk, with the word test or a word list | Known. The popup says "Assumed known" |
+| You bring it in from a list you are still learning | Learning (amber) |
 
-If you change your mind, point at the word and press the undo arrow beside the meaning. Words marked in bulk can be taken back in **Settings > Word list**.
+If you change your mind, point at the word and press the undo arrow beside the meaning. Most words added in bulk can be taken back in **Settings > Word list**.
 
 ## What the percentage means
 
