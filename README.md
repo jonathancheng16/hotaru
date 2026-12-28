@@ -7,7 +7,7 @@
 **Point at a Japanese word, click the meaning that fits, and the card is in Anki.**<br>
 A Chrome extension for sentence mining on web pages, YouTube and Netflix.
 
-### [Overview](docs/sentence-mining-overview.md) · [Install](docs/sentence-mining.md#set-up) · [How-to guide](docs/sentence-mining.md) · [Shortcuts](docs/sentence-mining.md#keys) · [Coming from another tool](docs/sentence-mining.md#if-you-have-mined-before)
+### [Overview](docs/sentence-mining-overview.md) · [Install](docs/sentence-mining.md#set-up) · [How-to guide](docs/sentence-mining.md) · [Shortcuts](docs/shortcuts.md) · [Coming from another tool](docs/sentence-mining.md#if-you-have-mined-before)
 
 <img src="docs/images/hero.png" width="836" alt="A night scene with fireflies. The popup is open over the subtitle and shows 蛍, read ほたる, meaning firefly.">
 
