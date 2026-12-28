@@ -4,7 +4,7 @@ Hotaru (蛍・ほたる) turns a Japanese word you meet on YouTube, on Netflix o
 
 **Where to start**
 
-- **Sentence mining is new to you:** read the [overview](sentence-mining-overview.md) first. It explains the idea and how Hotaru sorts words into known, learning and new. Then start at [Set up](#set-up).
+- **Sentence mining is new to you:** read the [overview](sentence-mining-overview.md) first. Then read [The Hotaru system](hotaru-system.md), which explains new, learning and known words, and start at [Set up](#set-up).
 - **You have mined with other tools:** read [If you have mined before](#if-you-have-mined-before), then do the [setup](#set-up).
 
 **Contents**
@@ -37,7 +37,7 @@ A common setup uses several tools: a pop-up dictionary, a subtitle player, a not
 | Making the card | There is no separate "add" button. Clicking a definition is the add button. |
 | Definition on the card | Only the one you clicked, not the whole entry. Shift-click to choose several, then press Enter. |
 | Sound and picture | Cut from the line you just heard, without replaying it. Hotaru replays a line only if you jumped into the middle of it. |
-| Progress | Counted for each definition. A word with five meanings stays unfinished until each one is on a card, known or dismissed. |
+| Progress | Counted for each definition, in [the Hotaru system](hotaru-system.md). A word with five meanings stays unfinished until each one is on a card, known or dismissed. |
 | Second card for a word | Allowed for a different meaning. Hotaru asks first if you already have a card for the same meaning. |
 | Your own note type | Works. Choose it in Settings > Anki and check the field table. See [Use your own note type](#use-your-own-note-type). |
 | Words you already know | Read them from an existing Anki deck, a spreadsheet or a text list. See [step 4](#4-tell-hotaru-what-you-know). |
@@ -80,7 +80,7 @@ To make sure it all works, go to **Settings > Anki** and press **Send a test car
 
 ### 4. Tell Hotaru what you know
 
-At first every word counts as [new](sentence-mining-overview.md#known-learning-and-new-words), so everything is underlined. Pick whichever fits. The word test is on the setup page, and all of these are in **Settings > Word list**.
+At first every word counts as [new](hotaru-system.md#the-three-groups), so everything is underlined. Pick whichever fits. The word test is on the setup page, and all of these are in **Settings > Word list**.
 
 - **You are a beginner:** skip this. Mark words as known when you meet them.
 - **You already know a lot of Japanese:** take the word test, up to 60 words. It suggests how many common words to mark as known in one go.
@@ -208,7 +208,7 @@ For a word you already know, press **Mark all known** in the popup. For a name, 
 
 ### If too much is underlined
 
-Blue words are new, amber and dotted green words are ones you are learning, and known words have no underline. The [overview](sentence-mining-overview.md#known-learning-and-new-words) explains the groups.
+Blue words are new, amber and dotted green words are ones you are learning, and known words have no underline. [The Hotaru system](hotaru-system.md) explains the groups.
 
 If a page is covered in blue, go to **Settings > General > Only underline new words ranked** and enter a range, such as 1 to 5,000.
 

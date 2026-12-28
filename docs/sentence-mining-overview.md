@@ -1,12 +1,9 @@
 # Sentence mining: an overview
 
-This page explains the two ideas behind Hotaru (蛍・ほたる): learning words from sentences you meet, and sorting every word into **known**, **learning** or **new**. To install Hotaru and make cards, see the [how-to guide](sentence-mining.md).
+This page explains sentence mining, a common way to learn vocabulary from things you watch and read. You can do it with many tools.
 
-**In short**
-
-- Mine sentences where you know every word but one.
-- **New** words are the ones to look for. **Learning** words are on their way. **Known** words need nothing more.
-- Your goal is to move words from new to known.
+- **How Hotaru (蛍・ほたる) keeps track of your words** is a separate topic: see [The Hotaru system](hotaru-system.md).
+- **To install Hotaru and make cards,** see the [how-to guide](sentence-mining.md).
 
 ## What sentence mining is
 
@@ -32,48 +29,8 @@ This works well because the sentence shows how the word is used, and because you
 
 You need hiragana, katakana and some basic grammar and vocabulary. If nearly every word in a line is new, there are no i+1 sentences to mine yet. Start with easier material or a ready-made beginner deck, and come back when some lines have only one unknown word.
 
-## Known, learning and new words
-
-Hotaru sorts every word into one of three groups. This is how it decides what to underline and how it works out the percentage it shows for a page or video.
-
-| Group | What it means | Underline |
-| --- | --- | --- |
-| **New** (unknown) | You have done nothing with this word yet. | Blue |
-| **Learning** | You have started on it, but you are not finished. | Amber, or dotted green |
-| **Known** | You understand it when you read or hear it, without looking it up. | None |
-
-You can also **ignore** a word, such as a name. It gets no underline and is not counted.
-
-### The two kinds of learning
-
-Many words have several meanings, and Hotaru keeps track of each one. The popup shows which kind of learning a word is in:
-
-- **Tracking** (amber): some meanings are done and others are not. The popup shows a count, such as "2 of 5".
-- **All in flashcards** (dotted green): every meaning is done, but at least one is still only on a card and not yet known.
-
-A meaning is done when it is on a card or you marked it known. Dismissed meanings are left out of the count, so use Dismiss for rare ones you don't care about.
-
-For example, 取る has many meanings. Make a card for "to take" and the word moves from New to Tracking. Mark or dismiss the others, and it becomes All in flashcards. Once you know the card well, it becomes Known.
-
-### How a word moves between groups
-
-| What happens | The word becomes |
-| --- | --- |
-| You make a card for one of several meanings | Learning (Tracking) |
-| You make a card for its only meaning | Learning (All in flashcards) |
-| Its cards reach 21 days in Anki, and no other meanings are left | Known |
-| You press **Mark all known** in the popup | Known |
-| You make a card with <kbd>E</kbd>, which guesses the meaning | No change until you confirm the guess |
-| You mark it in bulk, with the word test for example | Known. The popup says "Assumed known" |
-
-If you change your mind, point at the word and press the undo arrow beside the meaning. Words marked in bulk can be taken back in **Settings > Word list**.
-
-### What the percentage means
-
-The label in the corner of a page, such as "72% known", counts **known** words only. Learning words are shown separately when you point at the label. A word counts each time it appears. Particles, names and ignored words are left out.
-
-For a video, click the subtitles button at the top right of the player to see the same three numbers.
-
 ## Next step
 
-Follow the [how-to guide](sentence-mining.md) to set up Hotaru, tell it which words you already know, and make your first card.
+Read [The Hotaru system](hotaru-system.md) to see how Hotaru sorts words into new, learning and known.
+
+Then follow the [how-to guide](sentence-mining.md) to set up Hotaru, tell it which words you already know, and make your first card.
