@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><radialGradient id="gf"><stop offset="0" stop-color="#eaff8a" stop-opacity=".95"/><stop offset=".35" stop-color="#d4f06a" stop-opacity=".38"/><stop offset="1" stop-color="#c8ec5a" stop-opacity="0"/></radialGradient><linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3350"/><stop offset="1" stop-color="#1d1a26"/></linearGradient><clipPath id="cf"><rect x="4" y="4" width="120" height="120" rx="30"/></clipPath></defs><rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bf)"/><g clip-path="url(#cf)"><circle cx="64" cy="88" r="52" fill="url(#gf)"/>
+ <path d="M55 30C52 20 46 16 39 15M73 30C76 20 82 16 89 15" stroke="#eee8f2" stroke-width="5" stroke-linecap="round" fill="none"/>
+ <path d="M44 72H84C86 92 78 108 64 108S42 92 44 72Z" fill="#ecff94"/>
+ <path d="M50 46H78L84 74H44Z" fill="#5d5474"/><circle cx="64" cy="37" r="14" fill="#eee8f2"/>
+ <path d="M61.500 45C42 45 30 62 32 88C48 86 60 74 61.500 58Z" fill="#efabc3"/><path d="M66.500 45C86 45 98 62 96 88C80 86 68 74 66.500 58Z" fill="#d98ba8"/></g></svg>
