@@ -35,7 +35,7 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 <td width="58%"><img src="docs/images/mean.png" alt="The popup for 取る: one meaning known, one dismissed, the third about to be clicked"></td>
 </tr>
 <tr>
-<td><h3>Finished cards in Anki</h3>Sentence, reading, pitch accent, meaning and source.<br><br><a href="docs/sentence-mining.md#the-cards-you-need">What is on a card →</a></td>
+<td><h3>Finished cards in Anki</h3>Sentence, reading, pitch accent, meaning and source.<br><br><a href="docs/anki-cards.md">What is on a card →</a></td>
 <td><img src="docs/images/anki.png" alt="The back of a card for 蛍 with its pitch accent, sentence, sound, meaning and picture"></td>
 </tr>
 <tr>
