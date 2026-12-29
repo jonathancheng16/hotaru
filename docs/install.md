@@ -50,4 +50,4 @@ Something wrong? See [When something goes wrong](troubleshooting.md). All set? [
 > [!WARNING]
 > Never press **Remove** to update. It deletes your word list.
 
-[← Back to the main page](../README.md)
+[Privacy](privacy.md) · [← Back to the main page](../README.md)
