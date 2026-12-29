@@ -31,7 +31,7 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 
 <table>
 <tr>
-<td width="42%"><h3>It tracks every meaning</h3>取る has 18 meanings. Knowing one doesn't mean you know the word.<br><br>Hotaru keeps each meaning apart. The word stays unfinished until every meaning is known, on a card, or dismissed.<br><br><a href="docs/hotaru-system.md#every-meaning-counts">How Hotaru tracks each meaning →</a></td>
+<td width="42%"><h3>It tracks every meaning</h3>取る has 18 meanings. Knowing one doesn't mean you know the word. The word stays unfinished until every meaning is known, on a card, or dismissed.<br><br><a href="docs/hotaru-system.md#every-meaning-counts">How Hotaru tracks each meaning →</a></td>
 <td width="58%"><img src="docs/images/mean.png" alt="The popup for 取る: one meaning known, one dismissed, the third about to be clicked"></td>
 </tr>
 <tr>
