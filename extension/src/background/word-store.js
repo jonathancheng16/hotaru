@@ -476,7 +476,8 @@ export function createWordStore({
         if (info.exists) checked.add(card.id);
         else if (applyDeletions) {
           checked.add(card.id);
-          Object.assign(card, { state: 'deleted', needsUpdate: false, extrasPending: false, updatedAt: now() });
+          // What it still had to send stays on the card, for restoreCards() if the note comes back.
+          Object.assign(card, { state: 'deleted', updatedAt: now() });
           await t.put('cards', card);
           await t.delete('queue', card.id);
           await log(t, 'cards', card.id, { state: 'sent' }, { state: 'deleted' });
