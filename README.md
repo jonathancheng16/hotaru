@@ -22,7 +22,7 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 <td><img src="docs/images/video.png" alt="A video with a message that says a card for 草 was added with a guessed meaning"></td>
 </tr>
 <tr>
-<td valign="top"><b>Point</b> at the word.<br><b>Click</b> the meaning that fits, or press <kbd>1</kbd> to <kbd>9</kbd>.</td>
+<td valign="top"><b>Point, hover, or shift-hover</b> over a word.<br><b>Click</b> the meaning that fits, or press <kbd>1</kbd> to <kbd>9</kbd>.</td>
 <td valign="top"><b>Point, hover, or shift-hover</b> over a word in the subtitle and <b>click</b> its meaning.<br>Or press <kbd>E</kbd> and keep watching. Hotaru picks the word and meaning, and marks them as a guess.</td>
 </tr>
 </table>
