@@ -31,11 +31,11 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 
 <table>
 <tr>
-<td width="42%"><h3>It tracks every meaning, not only the word</h3>取る has 18 meanings. Knowing one doesn't mean you know the word.<br><br>Hotaru keeps each meaning apart. The word stays unfinished until every meaning is known, on a card, or dismissed.<br><br><a href="docs/hotaru-system.md#every-meaning-counts">How Hotaru tracks each meaning →</a></td>
+<td width="42%"><h3>It tracks every meaning</h3>取る has 18 meanings. Knowing one doesn't mean you know the word.<br><br>Hotaru keeps each meaning apart. The word stays unfinished until every meaning is known, on a card, or dismissed.<br><br><a href="docs/hotaru-system.md#every-meaning-counts">How Hotaru tracks each meaning →</a></td>
 <td width="58%"><img src="docs/images/mean.png" alt="The popup for 取る: one meaning known, one dismissed, the third about to be clicked"></td>
 </tr>
 <tr>
-<td><h3>Finished cards in Anki</h3>Sentence, reading, pitch accent, meaning and source. From a video, also the line's sound and a picture.<br><br><a href="docs/sentence-mining.md#the-cards-you-need">What is on a card →</a></td>
+<td><h3>Finished cards in Anki</h3>Sentence, reading, pitch accent, meaning and source.<br><br><a href="docs/sentence-mining.md#the-cards-you-need">What is on a card →</a></td>
 <td><img src="docs/images/anki.png" alt="The back of a card for 蛍 with its pitch accent, sentence, sound, meaning and picture"></td>
 </tr>
 <tr>
