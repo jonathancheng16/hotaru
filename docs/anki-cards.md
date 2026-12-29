@@ -66,9 +66,31 @@ When there is no sound from a video, Hotaru gets a recording of the word from Ja
 
 To turn this off, go to **Settings > Anki > Word recordings from JapanesePod101**.
 
-## Make it yours
+## Use your own note type
 
-- [Use your own note type](sentence-mining.md#use-your-own-note-type)
-- [Make word cards or audio cards](sentence-mining.md#other-kinds-of-cards)
+Go to **Settings > Anki** and choose your note type. Hotaru matches the fields by name. Check the table it shows: you need at least a sentence, a word and a definition. Then press **Send a test card** and look at it in Anki.
 
-New here? [Set up Anki and Hotaru](sentence-mining.md#set-up).
+If your note type has a switch field, such as `IsSentenceCard`, set it to one of the choices that begin "An x".
+
+## Make word cards or audio cards
+
+Hotaru makes sentence cards. To change the front, work on a copy:
+
+1. In Anki, choose **Tools > Manage Note Types > Add**, pick **Clone: Hotaru** and name the copy.
+2. Select it, press **Cards…**, and replace the **Front Template** with one of these.
+3. In Hotaru, go to **Settings > Anki** and choose the copy under **Note type**.
+
+**Word card**
+
+```html
+<div class="front sentence" lang="ja">{{Word}}</div>
+```
+
+**Audio card** (shows the sentence when there is no sound)
+
+```html
+{{#SentenceAudio}}{{SentenceAudio}}{{/SentenceAudio}}
+{{^SentenceAudio}}<div class="front sentence" lang="ja">{{Sentence}}</div>{{/SentenceAudio}}
+```
+
+New here? [Install Hotaru](install.md).

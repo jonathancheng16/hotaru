@@ -7,7 +7,7 @@
 **A Japanese hover-dictionary specifically built for Anki sentence-mining.**<br>
 Works on Youtube, Netflix and any webpage with Japanese text. 
 
-### [Overview](docs/sentence-mining-overview.md) · [Install](docs/sentence-mining.md#set-up) · [How-to guide](docs/sentence-mining.md) · [Shortcuts](docs/shortcuts.md) · [Coming from another tool](docs/sentence-mining.md#if-you-have-mined-before)
+### [Install](docs/install.md) · [How-to guide](docs/how-to-guide.md) · [Shortcuts](docs/shortcuts.md) · [What is sentence mining?](docs/what-is-sentence-mining.md) · [Coming from another tool](docs/coming-from-another-tool.md)
 
 <img src="docs/images/hero.png" width="836" alt="A night scene with fireflies. The popup is open over the subtitle and shows 蛍, read ほたる, meaning firefly.">
 
