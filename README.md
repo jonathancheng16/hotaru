@@ -52,3 +52,5 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 > For Japanese, in Chrome 128 or newer, with Anki and the AnkiConnect add-on. Hotaru isn't in the Chrome Web Store.
 
 <sub>The dictionary shown is [Jitendex](https://jitendex.org) by Stephen Kraus, CC BY-SA 4.0.</sub>
+
+<sub>All assets and code were created by Claude Opus 5.5 and 5.6, guided by a creator who has used sentence mining apps for several years.</sub>
