@@ -253,7 +253,7 @@ export function createAnkiClient({ url = ANKI_URL, fetch: fetchFn = (...a) => gl
     if (body.error) {
       const said = String(body.error);
       if (/api key/i.test(said)) {
-        throw new AnkiError('AnkiConnect asks for an API key, which Hotaru can\'t use. In Anki: Tools > Add-ons > AnkiConnect > Config, set "apiKey" to null, then restart Anki.', { needsKey: true });
+        throw new AnkiError("AnkiConnect asks for an API key. Keep your key enabled. Hotaru can't supply a key, so it can't send cards to Anki. You can still look up words.", { needsKey: true });
       }
       // Anki is at its profile list, or busy syncing.
       throw new AnkiError(said, { offline: /collection is not available/i.test(said) });
