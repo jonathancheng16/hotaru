@@ -39,7 +39,7 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 <td><img src="docs/images/anki.png" alt="The back of a card for 蛍 with its pitch accent, sentence, sound, meaning and picture"></td>
 </tr>
 <tr>
-<td><h3>See what you know</h3>New words are underlined, and a label shows how much of the page you know.<br><br><a href="docs/hotaru-system.md#the-three-groups">How Hotaru sorts words →</a></td>
+<td><h3>See what you know</h3>New words are underlined, and a label shows how much of the page you know.<br><br><a href="docs/how-words-are-sorted.md">How Hotaru sorts words →</a></td>
 <td><img src="docs/images/know.png" alt="A page with new words underlined in blue and a label that says 61% known"></td>
 </tr>
 </table>
