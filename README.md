@@ -4,8 +4,8 @@
 
 # Hotaru 蛍・ほたる
 
-**Point at a Japanese word, click the meaning that fits, and the card is in Anki.**<br>
-A Chrome extension for sentence mining on web pages, YouTube and Netflix.
+**A Japanese hover-dictionary specifically built for Anki sentence-mining.**<br>
+Works on Youtube, Netflix and any webpage with Japanese text. 
 
 ### [Overview](docs/sentence-mining-overview.md) · [Install](docs/sentence-mining.md#set-up) · [How-to guide](docs/sentence-mining.md) · [Shortcuts](docs/shortcuts.md) · [Coming from another tool](docs/sentence-mining.md#if-you-have-mined-before)
 
