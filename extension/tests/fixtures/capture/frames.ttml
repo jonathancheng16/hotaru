@@ -1,0 +1,6 @@
+<tt:tt xmlns:tt="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" ttp:frameRate="24" ttp:frameRateMultiplier="1000 1001" xml:lang="en">
+<tt:body begin="10s"><tt:div begin="1s">
+<tt:p begin="00:00:01:12" dur="2s">Hello
+   there</tt:p>
+<tt:p><tt:span begin="4s" end="5s">one</tt:span> <tt:span begin="5s" end="6s">two</tt:span></tt:p>
+</tt:div></tt:body></tt:tt>

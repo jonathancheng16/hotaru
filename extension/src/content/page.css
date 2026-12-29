@@ -1,0 +1,13 @@
+/* Word colours on ordinary pages. The CSS Custom Highlight API paints these over the text;
+   no element of the page is added or changed. */
+::highlight(hotaru-new) { text-decoration: underline 2px #6f9be8; }
+::highlight(hotaru-new-red) { text-decoration: underline 2px #e5484d; }
+::highlight(hotaru-new-purple) { text-decoration: underline 2px #9a6ee0; }
+::highlight(hotaru-new-pink) { text-decoration: underline 2px #e0569f; }
+::highlight(hotaru-new-gray) { text-decoration: underline 2px #8d8d93; }
+::highlight(hotaru-tracking) { text-decoration: underline 2px #d49a35; }
+::highlight(hotaru-covered) { text-decoration: underline 2px dotted #46a47c; }
+::highlight(hotaru-match) { background-color: rgba(222, 128, 160, .30); }
+/* The site's own subtitles, while ours are showing. */
+html[data-hotaru-subs] .ytp-caption-window-container,
+html[data-hotaru-subs] .player-timedtext { visibility: hidden !important; }

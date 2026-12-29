@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>(2) テスト動画 - YouTube</title>
+<style>body{margin:0;background:#111}#movie_player{position:relative;width:1120px;height:630px;margin:24px auto;overflow:hidden}.html5-video-container{position:relative;z-index:10}video{display:block;width:1120px;height:630px}
+.ytp-caption-window-container{position:absolute;inset:0;z-index:51;pointer-events:none}.caption-window{position:absolute;bottom:60px;left:30%;font-size:28px;color:#fff;pointer-events:auto}.ytp-chrome-bottom{position:absolute;bottom:0;left:12px;right:12px;height:48px;z-index:59}</style>
+</head>
+<body>
+<div id="movie_player" class="html5-video-player ad-showing">
+  <div class="html5-video-container"><video id="v" src="/clip.webm" playsinline></video></div>
+  <div class="ytp-caption-window-container"><div class="caption-window">今日は<br>本当に</div></div>
+  <div class="ytp-chrome-bottom"></div>
+</div>
+<script>
+// Behaves like YouTube's player on 2026-12-27: no token during an ad, and the addresses it prepares lack `c`.
+let videoId = new URLSearchParams(location.search).get('v') ?? 'abcdefghijk';
+const tracksFor = () => [{ vssId: 'a.ja', languageCode: 'ja', kind: 'asr', name: { simpleText: 'Japanese (auto-generated)' }, baseUrl: `/api/timedtext?v=${videoId}&sig=s&kind=asr&lang=ja&variant=gemini` }];
+// Like clicking another video: same player and <video>, new address and data, no page load.
+window.goTo = (id) => { videoId = id; history.pushState({}, '', `/watch?v=${id}`); document.dispatchEvent(new Event('yt-navigate-finish')); };
+const p = document.getElementById('movie_player');
+window.ytcfg = { get: (k) => ({ INNERTUBE_CLIENT_NAME: 'WEB' })[k] };
+const ad = () => p.classList.contains('ad-showing');
+p.getPlayerState = () => (ad() ? -1 : 1);
+p.getPlayerResponse = () => ({ videoDetails: { videoId }, captions: { playerCaptionsTracklistRenderer: { captionTracks: tracksFor() } } });
+p.getAudioTrack = () => ({ captionTracks: tracksFor().map((t) => ({ vssId: t.vssId, url: t.baseUrl + (ad() ? '' : '&potc=1&pot=TOKEN') })) });
+</script>
+</body>
+</html>

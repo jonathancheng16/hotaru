@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Hotaru 蛍・ほたる",
+  "description": "Look up Japanese words on any page or video and turn one definition into an Anki card with one click.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "128",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6GfQYK58MGJYUwY5yB67WNqhb1caXno6bpsP3YGjGbVx7QNj9SHI3QLLHr7tNhv5PrhYy9CAWoqe5LK9fORuTbpCBkLzmpRrY8t9l6JC92xBJwQoRb+iqwd3X4nn0v518/1mTT6QuKV5Q/rzQHIflg3R8vNbRupMys937hB2hZq+bgI5bPSSVDpIFneGS2ktYVP5LvEhMjCwKcA8aTXA3T3UqZ8YBmKayMUiudnQMHvvNtbRLDBCEWkXdbnhiftjTf/HlSXB+BlRHjAc5dfaxOiaMvZEivCy37C1Y6jTvZo+zKy/OMfpMoEKuHTjOpupzv53c6GbCK8MS48IUOmLUwIDAQAB",
+  "icons": { "16": "src/ui/icons/16.png", "32": "src/ui/icons/32.png", "48": "src/ui/icons/48.png", "128": "src/ui/icons/128.png" },
+  "action": {
+    "default_title": "Hotaru",
+    "default_popup": "src/ui/panel.html",
+    "default_icon": { "16": "src/ui/icons/16.png", "32": "src/ui/icons/32.png", "48": "src/ui/icons/48.png" }
+  },
+  "options_ui": { "page": "src/ui/settings.html", "open_in_tab": true },
+  "background": { "service_worker": "src/background/sw.js", "type": "module" },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "activeTab", "tabCapture", "offscreen"],
+  "optional_permissions": ["downloads"],
+  "host_permissions": ["<all_urls>", "http://127.0.0.1:8765/*"],
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["src/content/loader.js"], "css": ["src/content/page.css"], "run_at": "document_start", "all_frames": true, "match_about_blank": true },
+    { "matches": ["https://*.youtube.com/*"], "js": ["src/subtitles/youtube-page.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://*.netflix.com/*"], "js": ["src/subtitles/netflix-page.js"], "run_at": "document_start", "world": "MAIN" }
+  ],
+  "web_accessible_resources": [
+    { "matches": ["<all_urls>"], "resources": ["src/content/*.js", "src/ui/shared/*.js", "src/core/*.js", "src/capture/*.js", "src/subtitles/*.js"] }
+  ],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+J" } },
+    "mine-line": { "suggested_key": { "default": "Alt+Shift+E" }, "description": "Make a card from the current subtitle line" },
+    "toggle-colors": { "suggested_key": { "default": "Alt+Shift+C" }, "description": "Word colors on or off" },
+    "toggle-subtitles": { "description": "Our subtitles on or off" }
+  }
+}
