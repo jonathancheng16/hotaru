@@ -491,8 +491,14 @@ async function backupIfDue() {
   await backup();
 }
 
-/** Save a full copy and a spreadsheet in Downloads/Hotaru backups and remove our own oldest ones. Only runs when asked. */
-async function backup() {
+let backingUp = null;
+/** Save a full copy and a spreadsheet in Downloads/Hotaru backups. Only runs when asked; a second request joins the first. */
+function backup() {
+  backingUp ??= saveBackup().finally(() => { backingUp = null; });
+  return backingUp;
+}
+
+async function saveBackup() {
   if (!chrome.downloads) throw new Error('Turn on automatic backups first, so Chrome lets the extension save files.');
   const { files: [file] } = await handlers['data.export']({ format: 'json' });
   const packed = await new Response(new Blob([Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0))]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
@@ -500,27 +506,56 @@ async function backup() {
   let text = '';
   for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  const put = (mime, base64, name) => chrome.downloads.download({ url: `data:${mime};base64,${base64}`, filename: `Hotaru backups/${name}`, conflictAction: 'uniquify', saveAs: false });
-  const ids = [await put('application/gzip', btoa(text), `hotaru-backup-${stamp}.json.gz`)];
-  let problem = null; // the full backup counts even if the spreadsheet fails
+  const { backups = [] } = await chrome.storage.local.get('backups');
+  const made = { ids: [], at: 0 };
+  try {
+    made.ids.push(await saveFile('application/gzip', btoa(text), `hotaru-backup-${stamp}.json.gz`));
+  } catch (error) { throw new Error(`The backup was not saved: ${error.message}`); }
+  made.at = Date.now();
+  backups.push(made);
+  await chrome.storage.local.set({ backups }); // it counts from here, also if the spreadsheet fails
+  let problem = null;
   try {
     const { files: [sheet] } = await handlers['data.export']({ format: 'xlsx' });
-    ids.push(await put(sheet.mime, sheet.base64, `hotaru-words-${stamp}.xlsx`));
+    made.ids.push(await saveFile(sheet.mime, sheet.base64, `hotaru-words-${stamp}.xlsx`));
   } catch (error) { problem = error; }
-  const { backups = [] } = await chrome.storage.local.get('backups');
-  backups.push({ ids, at: Date.now() });
-  const { backup: { keep } } = await getSettings();
-  while (backups.length > keep) {
-    const old = backups.shift();
-    // Only files this extension downloaded itself.
-    for (const id of old.ids ?? [old.id]) {
+  await chrome.storage.local.set({ backups: await removeOldest(backups, (await getSettings()).backup.keep) });
+  if (problem) throw new Error(`The full backup was saved, but the spreadsheet was not: ${problem.message}`);
+  return { at: made.at };
+}
+
+/** Download a file and wait until it is all there: Chrome gives the id as soon as it starts. */
+async function saveFile(mime, base64, name) {
+  const id = await chrome.downloads.download({ url: `data:${mime};base64,${base64}`, filename: `Hotaru backups/${name}`, conflictAction: 'uniquify', saveAs: false });
+  for (const end = Date.now() + 120000; Date.now() < end;) {
+    const [item] = await chrome.downloads.search({ id });
+    if (item?.state === 'complete') return id;
+    if (item?.state !== 'in_progress') throw new Error(`Chrome stopped the download${item?.error ? ` (${item.error})` : ''}.`);
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  await chrome.downloads.cancel(id).catch(() => {});
+  throw new Error('The download did not finish.');
+}
+
+/**
+ * Keep the newest `keep` full copies and as many spreadsheets, and remove older ones. Only complete files this extension
+ * downloaded itself count or are removed. In `ids` the full copy comes first; null is one that is gone.
+ */
+async function removeOldest(backups, keep) {
+  const left = backups.map((b) => ({ at: b.at, ids: [...(b.ids ?? [b.id])] }));
+  for (const kind of [0, 1]) {
+    let kept = 0;
+    for (const b of [...left].reverse()) {
+      const id = b.ids[kind];
+      if (id === undefined || id === null) continue;
       const [item] = await chrome.downloads.search({ id });
-      if (item?.byExtensionId === SELF.id && item.exists) await chrome.downloads.removeFile(id).catch(() => {});
+      const there = item?.byExtensionId === SELF.id && item.state === 'complete' && item.exists;
+      if (there && ++kept <= keep) continue;
+      if (there) await chrome.downloads.removeFile(id).catch(() => {});
+      b.ids[kind] = null;
     }
   }
-  await chrome.storage.local.set({ backups });
-  if (problem) throw new Error(`The full backup was saved, but the spreadsheet was not: ${problem.message}`);
-  return { at: Date.now() };
+  return left.filter((b) => b.ids.some((id) => id !== null && id !== undefined));
 }
 
 ready.then(checkQueue).catch((error) => console.warn('Waiting cards could not be checked', error));
