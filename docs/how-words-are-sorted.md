@@ -27,7 +27,7 @@ So Hotaru tracks each meaning on its own. A word is **Known** only when you know
 2. **Review it in Anki.** Once Anki waits 21 days or more before showing the card again, that meaning is known. You can change the number in Settings.
 3. **Finish the rest.** When every meaning is known or dismissed, the underline disappears.
 
-Already know a word? Press **Mark all known** in the popup. Know lots of words? You can bring them in all at once. Words brought in that way show as "Assumed known".
+Already know a word? Press **Mark all known** in the popup. Know lots of words? You can [bring them in all at once](import-known-words.md). Words brought in that way show as "Assumed known".
 
 Made a mistake? Press the undo arrow beside the meaning.
 
