@@ -34,8 +34,10 @@ Learn hiragana, katakana and some basic grammar first. If nearly every word in a
 
 ## Where the idea comes from
 
-The linguist Stephen Krashen argued that we pick up a language by understanding things slightly above our level, which he called [i+1](https://en.wikipedia.org/wiki/Input_hypothesis). Learners borrowed the idea: one new word per sentence. Krashen didn't propose flashcards, and his theory is still debated.
+The linguist Stephen Krashen argued that we pick up a language by understanding things slightly above our level, which he called [i+1](https://en.wikipedia.org/wiki/Input_hypothesis).[^1] Context helps us understand, which is why a scene from a show works so well. Learners borrowed the idea: one new word per sentence. Krashen didn't propose flashcards, and his theory is still debated.
 
 ## Next
 
 [Install Hotaru](install.md) · [Make your first card](how-to-guide.md)
+
+[^1]: Stephen D. Krashen, *Principles and Practice in Second Language Acquisition* (Pergamon, 1982), chapter II, section A.4, "The Input Hypothesis".
