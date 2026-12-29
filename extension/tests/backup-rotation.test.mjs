@@ -139,3 +139,35 @@ test('two requests at once make one backup', async () => {
   await Promise.all([ask('data.backupNow'), ask('data.backupNow')]);
   assert.equal(files.size, KEEP * 2 + 2);
 });
+
+const byTimer = () => listeners.alarm({ name: 'backup' });
+
+test('a full backup that fails by the timer is recorded until one succeeds', async () => {
+  atLimit();
+  outcome.json = 'interrupted';
+  await assert.rejects(byTimer(), /not saved/);
+  assert.match(stored.backupProblem.message, /^The backup was not saved: .*FILE_NO_SPACE/);
+  assert.equal(stored.backupProblem.full, false);
+  assert.ok(Date.now() - stored.backupProblem.at < 5000);
+  assert.deepEqual(onDisk(), [1, 2, 3, 4, 5, 6]);
+  await assert.rejects(byTimer(), /not saved/);
+  assert.ok(stored.backupProblem, 'still there after another failure');
+
+  outcome.json = 'complete';
+  await byTimer();
+  assert.equal(stored.backupProblem, null);
+  assert.equal(onDisk().length, KEEP * 2);
+});
+
+test('a spreadsheet that fails by the timer is recorded as only that, until both succeed', async () => {
+  atLimit();
+  outcome.xlsx = 'interrupted';
+  await assert.rejects(byTimer(), /full backup was saved, but the spreadsheet was not/);
+  assert.equal(stored.backupProblem.full, true);
+  await byTimer(); // not due: nothing was made, so nothing is cleared
+  assert.match(stored.backupProblem.message, /^The full backup was saved, but the spreadsheet was not/);
+  stored.backups.at(-1).at -= DAY;
+  outcome.xlsx = 'complete';
+  await byTimer();
+  assert.equal(stored.backupProblem, null);
+});

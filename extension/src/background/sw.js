@@ -494,12 +494,17 @@ async function backupIfDue() {
 let backingUp = null;
 /** Save a full copy and a spreadsheet in Downloads/Hotaru backups. Only runs when asked; a second request joins the first. */
 function backup() {
-  backingUp ??= saveBackup().finally(() => { backingUp = null; });
+  backingUp ??= saveBackup().then(async (done) => { await noteProblem(null); return done; }, async (error) => {
+    await noteProblem({ at: Date.now(), message: error.message, full: Boolean(error.fullSaved) });
+    throw error;
+  }).finally(() => { backingUp = null; });
   return backingUp;
 }
+/** Nobody sees a backup made by the timer fail, so the settings page says it until one succeeds. `full`: the full copy is safe. */
+const noteProblem = (backupProblem) => chrome.storage.local.set({ backupProblem }).catch(() => {}); // the disk may be full
 
 async function saveBackup() {
-  if (!chrome.downloads) throw new Error('Turn on automatic backups first, so Chrome lets the extension save files.');
+  if (!chrome.downloads) throw new Error('The backup was not saved: Chrome does not let Hotaru save files. Switch Automatic backup off and on again to allow it.');
   const { files: [file] } = await handlers['data.export']({ format: 'json' });
   const packed = await new Response(new Blob([Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0))]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
   const bytes = new Uint8Array(packed);
@@ -520,7 +525,7 @@ async function saveBackup() {
     made.ids.push(await saveFile(sheet.mime, sheet.base64, `hotaru-words-${stamp}.xlsx`));
   } catch (error) { problem = error; }
   await chrome.storage.local.set({ backups: await removeOldest(backups, (await getSettings()).backup.keep) });
-  if (problem) throw new Error(`The full backup was saved, but the spreadsheet was not: ${problem.message}`);
+  if (problem) throw Object.assign(new Error(`The full backup was saved, but the spreadsheet was not: ${problem.message}`), { fullSaved: true });
   return { at: made.at };
 }
 

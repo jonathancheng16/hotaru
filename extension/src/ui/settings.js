@@ -455,6 +455,15 @@ function backupSwitch(line) {
   return el;
 }
 
+/** On top of every page while the last backup has failed, because the timer that makes it can't tell anyone. */
+const backupProblemLine = messageLine();
+async function drawBackupProblem() {
+  const { backupProblem: p } = await chrome.storage.local.get('backupProblem');
+  if (!p || !settings.backup.download) { backupProblemLine.say(''); return; }
+  const when = new Date(p.at).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' });
+  backupProblemLine.say(`Last backup, ${when}: ${p.message} ${p.full ? 'Both are made again with the next daily backup.' : 'Earlier copies are kept. Hotaru tries again every hour.'}`, 'warn');
+}
+
 /** Hand a file to the browser as a normal download. */
 function offer(file) {
   const url = URL.createObjectURL(new Blob([Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0))], { type: file.mime }));
@@ -603,7 +612,7 @@ function show(id) {
   nav.querySelector(`[data-page="${page.id}"]`).setAttribute('aria-current', 'page');
   main.className = page.wide ? 'wide' : '';
   const body = page.items.map(drawItem);
-  main.replaceChildren(h('h1', null, page.name), h('p.lead', null, page.lead));
+  main.replaceChildren(h('h1', null, page.name), h('p.lead', null, page.lead), backupProblemLine.el);
   add(main, page.side ? h('div.split', null, h('div', null, body), page.side()) : body);
 }
 function go(id) {
@@ -629,10 +638,15 @@ function find(text) {
 
 addEventListener('hashchange', () => { search.value = ''; show(location.hash.slice(1) || 'general'); scrollTo(0, 0); });
 addEventListener('keydown', (e) => { if (e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.nodeName)) { e.preventDefault(); search.focus(); } });
-chrome.storage.onChanged.addListener((changes, area) => { if (area === 'local' && changes.settings) { settings = withDefaults(changes.settings.newValue); look(); update(); } });
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local') return;
+  if (changes.settings) { settings = withDefaults(changes.settings.newValue); look(); update(); }
+  if (changes.settings || changes.backupProblem) drawBackupProblem();
+});
 
 settings = await rpc('settings.get');
 look();
+drawBackupProblem();
 document.body.append(h('div.rail', null, h('div.brand', null, h('img', { src: 'icons/48.png', alt: '' }), 'Hotaru'), h('div.search', null, icon('search'), search), nav,
   h('div.nav', { style: { 'margin-top': '14px' } }, h('button', { type: 'button', onclick: () => go('welcome') }, 'Set up again'))), main, saved);
 document.body.hidden = false;
