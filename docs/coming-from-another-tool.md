@@ -41,7 +41,7 @@ To check existing cards, go to **Settings > Anki > Connect cards made by another
 ## Before you switch
 
 1. **Turn off** your other look-up and subtitle extensions, so you don't get two popups or two sets of subtitles. Chrome also allows only one recording per tab.
-2. **Check AnkiConnect.** Hotaru needs its normal address (port 8765) and no API key. If you changed these for another tool, change them back.
+2. **Check AnkiConnect.** Hotaru connects on port 8765 and can't supply an API key. If you use another port or require a key, keep your settings. You can still look up words without sending cards to Anki.
 3. [**Install Hotaru**](install.md).
 
 ## What Hotaru can't do

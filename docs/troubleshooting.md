@@ -40,7 +40,7 @@ First, click the Hotaru icon in Chrome's toolbar. It shows whether Anki is conne
 | --- | --- |
 | **"Anki is not open" or "Anki is not answering"** | Open Anki. If it is already open, check that AnkiConnect is listed under **Tools > Add-ons**, then restart Anki. Your cards wait in Hotaru. |
 | **"Anki has not allowed this extension yet"** | Find Anki's question, maybe behind other windows, and choose **Yes**. If you once chose to ignore Hotaru: in Anki, open **Tools > Add-ons > AnkiConnect > Config**, remove Hotaru's line under `ignoreOriginList`, and restart Anki. |
-| **"AnkiConnect asks for an API key"** | In the same Config window, set `apiKey` to `null`, then restart Anki. |
+| **"AnkiConnect asks for an API key"** | Keep your API key enabled. Hotaru can't supply a key, so it can't send cards to this setup. You can still look up words. |
 | **Cards are still waiting, or Anki refused one** | Open **Settings > Anki > Waiting cards**. Each card shows why. Fix that, then press **Send now**. |
 | **On a Mac, cards arrive only when Anki is in front** | Your Mac slows down apps you can't see. Keep part of the Anki window visible. |
 | **"Anki did not save the change"** | Close that card in Anki's Browse window. Hotaru tries again every minute. |

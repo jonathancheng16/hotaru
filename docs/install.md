@@ -26,7 +26,13 @@ Five steps, on a computer with Google Chrome 128 or newer.
 
 ## 4. Follow the set-up page
 
-It opens by itself.
+It opens by itself. Before you try a word, here’s what Hotaru can access.
+
+- Hotaru reads text across sites for local lookups. With Hotaru subtitles on, it can request subtitles and media from the video site, buffer about a minute of sound and collect stills before you click a meaning. Clicking the toolbar icon can let Hotaru record the whole tab’s sound. Close the tab to end tab recording.
+- A video card can include a short clip and a picture cropped from the visible tab. Hotaru saves cards locally and sends them to Anki with the sentence, meaning, source title and link. If you sync Anki, AnkiWeb can receive these too.
+- By default, playing a word or making a card without video sound can send the word and reading to JapanesePod101 for a recording. To opt out before trying a word, turn off **Settings > Anki > Word recordings from JapanesePod101**. [Privacy](privacy.md)
+
+Then follow the steps on the page.
 
 1. **Connect Anki.** If Anki asks whether to allow Hotaru, choose **Yes**.
 2. **Add the words you know.** [See how](import-known-words.md).

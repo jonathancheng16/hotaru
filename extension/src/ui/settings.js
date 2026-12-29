@@ -565,7 +565,9 @@ function welcome() {
   const backupLine = messageLine();
   add(three, [title(3, 'Keep a backup'), h('p.help', null, 'Your words are stored inside the extension, so removing Hotaru loses them. Switch this on to save a copy into your Downloads folder once a day. Chrome asks you to allow saving files. You can also do this later under Word list.'),
     line1('Automatic backup', '', backupSwitch(backupLine)), backupLine.el]);
-  add(four, [title(4, 'Try it'), h('p.help', null, 'Point at a word. Clicking a definition makes a real card.'), h('p.try', { lang: 'ja' }, '友だちに勧められて、日本の映画を見始めた。'),
+  add(four, [title(4, 'Try it'), h('p.help', null, 'With Hotaru subtitles on, video sound and pictures can be buffered before you make a card. Clicking the toolbar icon can let Hotaru record sound from the whole tab.'),
+    h('p.help', null, 'Playing a word or making a card without video sound can send the word and reading to JapanesePod101. To opt out first, turn off Anki > Word recordings from JapanesePod101.'),
+    h('p.help', null, 'Point at a word. Clicking a definition makes a real card.'), h('p.try', { lang: 'ja' }, '友だちに勧められて、日本の映画を見始めた。'),
     h('p.help', null, 'Tabs that were open before the installation need a reload.')]);
   practice();
   main.replaceChildren(h('h1', null, 'Set up in four steps'), h('p.lead', null, 'Each step can wait. Everything here is also in the settings.'), h('ol.steps', null, one, two, three, four),
