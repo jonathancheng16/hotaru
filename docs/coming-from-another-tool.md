@@ -1,6 +1,6 @@
 # Coming from another tool
 
-Using Yomitan, asbplayer or Migaku? Your Anki cards stay as they are. What changes is how you make new ones.
+Using Yomitan, asbplayer or another app? Your Anki cards stay as they are. What changes is how you make new ones.
 
 Never made cards from sentences before? Read [What is sentence mining?](what-is-sentence-mining.md) first.
 
@@ -22,8 +22,8 @@ For Japanese on a computer, one extension does the look-up, the subtitles and th
 | --- | --- |
 | Anki cards | They stay in Anki, with their review history. To count their words, go to **Settings > Word list > Anki deck**. |
 | A list of words you know (Excel, CSV or text) | **Settings > Word list > File** or **Paste text**. |
-| A Migaku word spreadsheet | **Settings > Word list > File**. Known and learning words keep their status. |
-| Cards with the fields `Target Word` and `Definitions`, as Migaku makes | **Settings > Anki > Connect cards made by another app**. Their meanings count, and become known as the cards mature. |
+| A word spreadsheet from another app, with Word and Status columns | **Settings > Word list > File**. Known and learning words keep their status. |
+| Cards with the fields `Target Word` and `Definitions` | **Settings > Anki > Connect cards made by another app**. Their meanings count, and become known as the cards mature. |
 | Your own Anki note type | **Settings > Anki**. Choose it and check which field gets what. |
 | Yomitan dictionaries (`.zip`) | **Settings > Dictionaries > Add a dictionary**. Jitendex is already built in. |
 | Yomitan frequency lists (`.zip`) | **Settings > Dictionaries > Add a frequency list**. Ten Jiten lists are built in. |
