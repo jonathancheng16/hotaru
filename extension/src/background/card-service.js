@@ -2,11 +2,14 @@
  * Cards: saved locally first, then sent to Anki, retried from a persisted queue until they arrive.
  */
 import { makeWordKey } from '../core/word-key.js';
-import { applyEdit } from '../core/card-edit.js';
+import { applyEdit, noteChangesWaiting } from '../core/card-edit.js';
 import { parseLinkedCard, matchGlosses } from '../core/linked-card.js';
 import { AnkiError, MODEL_NAME, DEFAULT_DECK } from './anki.js';
 
 export const NONE_FOUND = 'Anki shows none of Hotaru\'s cards. Is the right profile open?';
+export const MOST_MISSING = 'Most of Hotaru\'s cards are missing in Anki. Is the right profile open? If you deleted them, choose Check now in Hotaru\'s Anki settings.';
+/** Are so many notes missing that another collection is more likely than deleted cards? All of them always is. */
+const looksLikeOther = (missing, total) => total > 0 && (missing === total || (missing > 2 && missing > total / 2));
 /** After Anki has said no to a card this often, it waits for the user ("Send now"). */
 export const MAX_REFUSALS = 3;
 
@@ -39,14 +42,27 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
   }
 
   /**
-   * A note is not there. Was it deleted, or is another Anki profile open? True only if Anki has other cards of
-   * ours, or, when this is the only one, the note type and deck we use.
+   * Before a note is changed, or given up because it is not there: is this the collection its card was sent to? A copy
+   * of the note in another profile looks the same, so our other notes are looked for too, by the rule syncFromAnki
+   * uses. With no other card, a missing note counts as deleted only if the note type and deck we use are there.
+   * One request, for up to 200 notes spread over all of them. Never remembered: the profile can change at any time.
+   * @returns {Promise<{exists:boolean, wrong:string}>} `wrong`: why it may be another collection, or ''
    */
-  async function rightProfile(noteId, settings) {
-    const others = (await store.getCards()).filter((c) => c.state === 'sent' && c.noteId && c.noteId !== noteId).slice(-200).map((c) => c.noteId);
-    if (others.length) return Object.values(await anki.cardIntervals(others)).some((n) => n.exists);
+  async function lookFor(noteId, settings) {
+    const sent = (await store.getCards()).filter((c) => c.state === 'sent' && c.noteId && c.noteId !== noteId);
+    const own = sent.filter((c) => !c.from); // cards of another app, often thousands, would hide that ours are missing
+    const others = own.length ? own : sent;
+    const step = Math.max(1, others.length / 199);
+    const ids = [noteId];
+    for (let i = 0; i < others.length; i += step) ids.push(others[Math.floor(i)].noteId);
+    const there = await anki.existing(ids);
+    const exists = there.has(noteId);
+    if (!there.size && others.length) return { exists, wrong: NONE_FOUND };
+    if (others.length) return { exists, wrong: looksLikeOther(ids.length - there.size, ids.length) ? MOST_MISSING : '' };
+    if (exists) return { exists, wrong: '' };
     const config = settings.anki ?? {};
-    return (await anki.models()).includes(config.model || MODEL_NAME) && (await anki.decks()).includes(config.deck || DEFAULT_DECK);
+    const ours = (await anki.models()).includes(config.model || MODEL_NAME) && (await anki.decks()).includes(config.deck || DEFAULT_DECK);
+    return { exists, wrong: ours ? '' : NONE_FOUND };
   }
 
   async function sendNow(cardId) {
@@ -57,6 +73,16 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
     if (card.state === 'deleted') { await store.dropJob(cardId); return { noteId: card.noteId }; }
     try {
       const settings = await getSettings();
+      // The note is not there. Only in the right collection does that mean deleted; what waits stays on the card.
+      const checkNote = async () => {
+        const { exists, wrong } = await lookFor(card.noteId, settings);
+        if (wrong) throw new AnkiError(wrong, { retry: true });
+        if (!exists) changed((await store.applyAnki({ [card.noteId]: { exists: false } })).wordKeys);
+        return exists;
+      };
+      const gone = { noteId: card.noteId, gone: true };
+      // Changes to a note that was there before. One made just now is where it was made.
+      if (card.state === 'sent' && noteChangesWaiting(card) && !await checkNote()) return gone;
       if (card.state === 'queued') {
         const media = await store.getMedia(cardId) ?? {};
         const noteId = await anki.addNote({ ...card, audio: media.audio, image: media.image, wordAudio: media.wordAudio }, settings);
@@ -65,18 +91,15 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
         card = await store.getCard(cardId);
       }
       if (card.state === 'sent') {
-        // Before a change is given up because the note is gone: is this the right collection at all?
-        const stillOurs = async () => {
-          if (!await rightProfile(card.noteId, settings)) throw new AnkiError(NONE_FOUND, { retry: true });
-        };
-        if (card.needsUpdate && await anki.updateDefinition(card.noteId, card, settings) === false) await stillOurs();
-        if (card.edits?.length && (await anki.updateEdited(card.noteId, card, card.edits, settings)).gone) {
-          await stillOurs();
-          await store.finishUpdate(cardId);
+        // Gone since it was looked for: look again, and if it is back, the next try writes to it.
+        const vanished = async () => {
+          if (await checkNote()) throw new AnkiError(NONE_FOUND, { retry: true });
           return { noteId: card.noteId, gone: true };
-        }
+        };
+        if (card.needsUpdate && await anki.updateDefinition(card.noteId, card, settings) === false) return await vanished();
+        if (card.edits?.length && (await anki.updateEdited(card.noteId, card, card.edits, settings)).gone) return await vanished();
         const added = card.extrasPending ? await anki.appendDefinitions(card.noteId, card, settings) : null;
-        if (added?.gone) await stillOurs();
+        if (added?.gone) return await vanished();
         await store.finishUpdate(cardId);
         if (added?.noField) return { noteId: card.noteId, noField: true };
       }
@@ -121,7 +144,7 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
     if (!noteId) return false;
     try {
       const info = (await anki.cardIntervals([noteId]))[noteId];
-      if (!info || info.exists || !await rightProfile(noteId, await getSettings())) return false;
+      if (!info || info.exists || (await lookFor(noteId, await getSettings())).wrong) return false;
       changed((await store.applyAnki({ [noteId]: info })).wordKeys);
       return true;
     } catch {
@@ -183,6 +206,7 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
     const { already } = await exclusive(() => store.addExtra(id, sense));
     if (already) return { ok: true, cardId: id, already: true };
     const sent = await send(id);
+    if (sent.gone) return { ok: false, cardId: id, error: 'This card was deleted in Anki.' };
     if (sent.noField) return { ok: false, cardId: id, error: 'Your note type has no field for definitions. Choose one in the settings.' };
     if (sent.error && !sent.queued) return { ok: false, cardId: id, error: sent.error };
     return { ok: true, cardId: id, noteId: sent.noteId, ...(sent.queued && { queued: true, refused: !!sent.refused, error: sent.error }) };
@@ -203,7 +227,7 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
       const about = { cardId, word: card.term };
       if (card.state === 'sent') {
         const note = await anki.readCard(card, settings, card.noteId).catch(() => undefined);
-        if (note === null) throw new Error(await noteGone(card.noteId) ? 'This card was deleted in Anki.' : NONE_FOUND);
+        if (note === null) throw new Error(await noteGone(card.noteId) ? 'This card was deleted in Anki.' : (await lookFor(card.noteId, settings)).wrong || NONE_FOUND);
         if (note) return { ...about, ...note };
       }
       const media = await store.getMedia(cardId);
@@ -219,7 +243,7 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
   async function editCard({ cardId, edit }) {
     await exclusive(() => store.editCard(cardId, edit));
     const sent = await send(cardId);
-    if (sent.gone) { await noteGone(sent.noteId); return { ok: false, cardId, error: 'This card was deleted in Anki.' }; }
+    if (sent.gone) return { ok: false, cardId, error: 'This card was deleted in Anki.' };
     if (sent.error && !sent.queued) return { ok: false, cardId, error: sent.error };
     return { ok: true, cardId, noteId: sent.noteId, ...(sent.queued && { queued: true, offline: sent.offline, error: sent.error }) };
   }
@@ -312,7 +336,7 @@ export function createCardService({ store, anki, getSettings = async () => ({}),
     const allGone = (list) => list.length > 0 && gone(list) === list.length;
     // Each group by itself, or thousands of linked cards would hide that all of ours are missing.
     // All missing is suspicious however few there are: it is what another profile looks like.
-    const suspicious = applyDeletions !== true && [own, theirs].some((list) => allGone(list) || (gone(list) > 3 && gone(list) > list.length / 2));
+    const suspicious = applyDeletions !== true && [own, theirs].some((list) => looksLikeOther(gone(list), list.length));
     const result = await store.applyAnki(notes, {
       knownIntervalDays,
       applyDeletions: applyDeletions !== false && !suspicious,

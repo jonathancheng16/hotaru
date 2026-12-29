@@ -62,6 +62,11 @@ export function applyEdit(card, edit) {
   return next;
 }
 
+/** Does the card's note still have to be changed: an answered guess, an added definition or an edit by hand? */
+export const noteChangesWaiting = (card) => Boolean(card.needsUpdate || card.extrasPending || card.edits?.length);
+/** Does anything about this card still have to go to Anki? Such a card needs a job in the queue. */
+export const waitsForAnki = (card) => card.state === 'queued' || (card.state === 'sent' && noteChangesWaiting(card));
+
 /** Names of the changed parts, as Anki field sources. */
 export const editedParts = (edit) => [...Object.keys(TEXTS), 'definition'].filter((name) => name in cleanEdit(edit));
 
