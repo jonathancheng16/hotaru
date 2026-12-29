@@ -30,6 +30,14 @@ For Japanese on a computer, one extension does the look-up, the subtitles and th
 
 A word list says which words you know, but not which meanings. Hotaru labels these words **Assumed known**. Details: [Add the words you know](import-known-words.md).
 
+## Which meanings count from existing Anki cards?
+
+To check existing cards, go to **Settings > Anki > Connect cards made by another app** and press **Connect**. Hotaru looks for the fields `Target Word` and `Definitions`.
+
+- If Jitendex finds just one meaning for the word and reading, Hotaru counts it even if the definition on your card says something different.
+- If Jitendex finds several meanings, Hotaru looks for definition lines starting with `∙`. It skips unclear matches, so only part of a card may count.
+- If Hotaru matches **every meaning** of a word with several meanings on one card, it skips that card by default. To include these cards, turn on **Count cards that list every definition** and press **Connect** again.
+
 ## Before you switch
 
 1. **Turn off** your other look-up and subtitle extensions, so you don't get two popups or two sets of subtitles. Chrome also allows only one recording per tab.
