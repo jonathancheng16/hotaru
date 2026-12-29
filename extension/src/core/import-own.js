@@ -2,6 +2,8 @@
  * Turn our own exported spreadsheet (as read by xlsx.js) back into a backup for restoreAll(). Pure.
  * Only the "Restore data" columns are used; the other columns are for reading, so editing them has no effect.
  */
+import { waitsForAnki } from './card-edit.js';
+
 export const RESTORE_COLUMN = 'Restore data';
 const MAX_CELL = 32767;
 
@@ -48,7 +50,7 @@ export function parseOwnSheets(sheets) {
   read('Cards', ({ card, link }) => {
     if (card) {
       data.cards.push(card);
-      if (card.state === 'queued' || card.needsUpdate || card.extrasPending) {
+      if (waitsForAnki(card)) {
         data.queue.push({ cardId: card.id, createdAt: card.createdAt, attempts: 0, lastError: null });
       }
     }

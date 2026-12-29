@@ -8,7 +8,7 @@ import {
   SENSE_STATUSES, buildWordState, deriveWordStatus, applyCardToSense, applyAnkiToSense, dictOfSense,
 } from '../core/status.js';
 import { parseWordKey, canonicalKey, makeWordKey } from '../core/word-key.js';
-import { applyEdit, editedParts, withoutGuess } from '../core/card-edit.js';
+import { applyEdit, editedParts, withoutGuess, noteChangesWaiting, waitsForAnki } from '../core/card-edit.js';
 import { mergeSheetRows } from '../core/import-word-sheet.js';
 import { LINKED } from '../core/linked-card.js';
 
@@ -372,7 +372,7 @@ export function createWordStore({
       }
       const rows = await saveWord(t, word);
       await t.delete('media', cardId);
-      if (!card.needsUpdate && !card.extrasPending && !card.edits?.length) await t.delete('queue', cardId);
+      if (!noteChangesWaiting(card)) await t.delete('queue', cardId);
       return readState(t, card.wordKey, word, rows);
     });
   }
@@ -518,7 +518,7 @@ export function createWordStore({
       if (card.state !== 'deleted' || !wanted.has(card.noteId)) continue;
       await t.put('cards', { ...card, state: 'sent', updatedAt: now() });
       // A change made meanwhile still has to reach the note.
-      if (card.needsUpdate || card.extrasPending || card.edits?.length) await t.put('queue', { cardId: card.id, createdAt: now(), attempts: 0, lastError: null });
+      if (noteChangesWaiting(card)) await t.put('queue', { cardId: card.id, createdAt: now(), attempts: 0, lastError: null });
       await log(t, 'cards', card.id, { state: 'deleted' }, { state: 'sent' });
       restored++;
     }
@@ -793,7 +793,7 @@ export function createWordStore({
           else if (current && !((record.updatedAt ?? 0) > (current.updatedAt ?? 0))) continue;
           if (!current && mode === 'merge' && (store === 'queue' || store === 'media')) {
             const card = await t.get('cards', record.cardId);
-            if (!card || !(card.state === 'queued' || card.needsUpdate || card.extrasPending)) continue;
+            if (!card || !waitsForAnki(card)) continue;
           }
           if (current && same(current, next)) continue;
           await t.put(store, next);
