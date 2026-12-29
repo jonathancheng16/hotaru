@@ -42,6 +42,10 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 <td><h3>See what you know</h3>New words are underlined, and a label shows how much of the page you know.<br><br><a href="docs/how-words-are-sorted.md">How Hotaru sorts words →</a></td>
 <td><img src="docs/images/know.png" alt="A page with new words underlined in blue and a label that says 61% known"></td>
 </tr>
+<tr>
+<td><h3>Start with what you know</h3>Bring your words from an Anki deck, a file or pasted text. Or take a short word test.<br><br><a href="docs/import-known-words.md">Add the words you know →</a></td>
+<td><img src="docs/images/import.png" alt="The Word list settings: the word test, and tabs for Anki deck, File and Paste text"></td>
+</tr>
 </table>
 
 > [!NOTE]
