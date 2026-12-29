@@ -1,0 +1,9 @@
+{"wireMagic":"pb3","pens":[{},{"rbRuby":1},{"rbRuby":4}],"events":[
+{"tStartMs":1000,"dDurationMs":2500,"segs":[{"utf8":"図書館で本を\n借りました。"}]},
+{"tStartMs":3300,"dDurationMs":2000,"segs":[{"utf8":"\u200b－本当？\n－うん、本当だよ。"}]},
+{"tStartMs":6000,"dDurationMs":2000,"segs":[{"utf8":"漢字","pPenId":1},{"utf8":"かんじ","pPenId":2},{"utf8":"は難しい"}]},
+{"tStartMs":8000,"dDurationMs":1000,"segs":[{"utf8":"♪〜"}]},
+{"tStartMs":9000,"dDurationMs":1000,"segs":[{"utf8":"♪〜"}]},
+{"tStartMs":12000,"dDurationMs":2000,"segs":[{"utf8":"看板：営業中"}]},
+{"tStartMs":12100,"dDurationMs":2000,"segs":[{"utf8":"入ろうか"}]}
+]}
