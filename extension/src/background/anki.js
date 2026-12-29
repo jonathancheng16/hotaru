@@ -503,6 +503,12 @@ export function createAnkiClient({ url = ANKI_URL, fetch: fetchFn = (...a) => gl
     return true;
   }
 
+  /** Which of these notes are in the collection that is open now. One request. @returns {Promise<Set<number>>} */
+  async function existing(noteIds) {
+    const notes = await invoke('notesInfo', { notes: noteIds });
+    return new Set(noteIds.filter((_, i) => notes[i]?.noteId));
+  }
+
   /** @returns {Promise<Object<number,{exists:boolean, interval:number}>>} longest interval in days per note */
   async function cardIntervals(noteIds) {
     const out = {};
@@ -559,7 +565,7 @@ export function createAnkiClient({ url = ANKI_URL, fetch: fetchFn = (...a) => gl
     return Object.fromEntries(noteIds.map((id) => [id, { exists: all.has(id), interval: mature.has(id) ? days : 0 }]));
   }
 
-  return { linkedNotes, linkedIntervals, invoke, ping, decks, models, modelFields, ensureModel, refreshDesign, get designState() { return designState; }, addNote, updateNote, updateDefinition, appendDefinitions, readCard, updateEdited, addWordAudio, showNote, cardIntervals };
+  return { linkedNotes, linkedIntervals, invoke, ping, decks, models, modelFields, ensureModel, refreshDesign, get designState() { return designState; }, addNote, updateNote, updateDefinition, appendDefinitions, readCard, updateEdited, addWordAudio, showNote, existing, cardIntervals };
 }
 
 export const defaultClient = createAnkiClient();

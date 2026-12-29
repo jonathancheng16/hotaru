@@ -103,3 +103,94 @@ test('a confirmed deletion is carried out', async (t) => {
   assert.deepEqual(writes(mock), before);
   assert.equal((await service.createCard(draft(toru[0]))).ok, true, 'its definition can be mined again');
 });
+
+// ---------- another collection that holds a copy of the note ----------
+
+const KINDS = {
+  'an added definition': {
+    make: (service, cardId) => service.addDefinition({ cardId, wordKey: TORU, sense: toru[7] }),
+    count: (note) => times(note.fields.Definition, toru[7].gloss[0]),
+  },
+  'edited notes': {
+    make: (service, cardId) => service.editCard({ cardId, edit: { notes: 'written offline' } }),
+    count: (note) => times(note.fields.Notes, 'written offline'),
+  },
+  'an answered guess': {
+    guessed: true,
+    make: async (service, cardId) => { await service.confirmGuess(cardId, toru[9].id); return { queued: true }; },
+    count: (note) => times(note.fields.Definition, toru[9].gloss[0]),
+  },
+};
+/** Four sent notes A to D; `make` changes A while Anki is closed. `copy` is A alone in another collection. */
+async function withCopy(t, { make, guessed = false }) {
+  const all = await setup(t);
+  const { mock, service } = all;
+  const made = [];
+  for (let i = 0; i < 4; i++) made.push(await service.createCard(draft(toru[i], { guessed: guessed && i === 0 })));
+  mock.offline = true;
+  assert.equal((await make(service, made[0].cardId)).queued, true);
+  mock.offline = false;
+  const { noteId } = made[0];
+  const home = mock.notes;
+  const copy = structuredClone(home.get(noteId));
+  return { ...all, made, noteId, home, copy, away: new Map([[noteId, copy]]) };
+}
+for (const [name, kind] of Object.entries(KINDS)) {
+  for (const sync of [true, false]) {
+    test(`${name}, only a copy of A visible, ${sync ? 'after a sync' : 'the timer alone'}: the copy is left alone, the original gets it once`, async (t) => {
+      const { mock, service, noteId, home, copy, away } = await withCopy(t, kind);
+      const before = structuredClone(copy);
+      const start = writes(mock);
+      const tags = mock.count('removeTags');
+      mock.notes = away;
+      if (sync) assert.equal((await service.syncFromAnki()).needsConfirm, 3);
+      for (let i = 0; i < 5; i++) await service.flushQueue({ auto: true });
+      assert.deepEqual(copy, before);
+      assert.deepEqual([writes(mock), mock.count('removeTags')], [start, tags]);
+      assert.deepEqual((await service.queue()).map((j) => [j.lastError, j.refusals]), [[MOST_MISSING, undefined]]);
+      assert.equal(await service.retryable(), true, 'the timer goes on');
+
+      mock.notes = home; // no sync first: nothing remembers the doubt
+      await service.flushQueue({ auto: true });
+      await service.flushQueue();
+      assert.equal(kind.count(home.get(noteId)), 1);
+      assert.deepEqual(copy, before);
+      assert.deepEqual(writes(mock), { add: start.add, update: start.update + 1 });
+      assert.deepEqual(await service.queue(), []);
+    });
+  }
+}
+
+test('an edit made while only a copy is visible waits too', async (t) => {
+  const { mock, service, made, noteId, home, copy, away } = await withCopy(t, KINDS['an added definition']);
+  mock.notes = away;
+  const r = await service.editCard({ cardId: made[0].cardId, edit: { notes: 'now' } });
+  assert.deepEqual([r.ok, r.queued, r.error], [true, true, MOST_MISSING]);
+  assert.equal(copy.fields.Notes, '');
+  mock.notes = home;
+  await service.flushQueue();
+  assert.equal(home.get(noteId).fields.Notes, 'now');
+  assert.equal(KINDS['an added definition'].count(home.get(noteId)), 1);
+});
+
+test('the others really were deleted: once that is confirmed, the change is sent', async (t) => {
+  const { mock, service, made, noteId, home } = await withCopy(t, KINDS['edited notes']);
+  for (const m of made.slice(1)) mock.deleteNote(m.noteId);
+  await service.flushQueue();
+  assert.equal((await service.queue()).length, 1);
+  assert.equal((await service.syncFromAnki({ applyDeletions: true })).removed, 3);
+  await service.flushQueue();
+  assert.equal(home.get(noteId).fields.Notes, 'written offline');
+  assert.deepEqual(await service.queue(), []);
+});
+
+test('looking costs one request for a change and none for a new card', async (t) => {
+  const { mock, service } = await withCopy(t, KINDS['edited notes']);
+  const asked = () => mock.count('notesInfo');
+  let n = asked();
+  await service.flushQueue();
+  assert.equal(asked() - n, 3, 'one to look, two that updateEdited always made');
+  n = asked();
+  await service.createCard(draft(toru[5]));
+  assert.equal(asked() - n, 0);
+});
