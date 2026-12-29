@@ -53,4 +53,4 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 
 <sub>The dictionary shown is [Jitendex](https://jitendex.org) by Stephen Kraus, CC BY-SA 4.0.</sub>
 
-<sub>All assets and code were created by Claude Opus 5.5 and 5.6.</sub>
+## All assets and code were created by Claude Opus 5.5 and 5.6.
