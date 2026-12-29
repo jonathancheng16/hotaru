@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>町の小さな本屋</title>
+<style>
+  body{margin:0;background:#fbfaf7;color:#222;font:18px/2 "Hiragino Sans",sans-serif}
+  article{max-width:680px;margin:48px auto 600px;padding:0 24px}
+  h1{font-size:30px;line-height:1.5}
+  .vertical{writing-mode:vertical-rl;height:260px;margin:40px 0;padding:10px;border:1px solid #ddd}
+  .fixed{user-select:none}
+</style>
+</head>
+<body>
+<article>
+  <h1 id="title">町の小さな本屋が愛される理由</h1>
+  <p id="plain">毎朝、駅で新聞を取ってから電車に乗る。彼は「明日の朝、また来ます。」と言った。昨日は雨だった。</p>
+  <p id="ruby">この<ruby>図書館<rp>（</rp><rt>としょかん</rt><rp>）</rp></ruby>は<ruby>静<rt>しず</rt></ruby>かで、<ruby>勉強<rt>べんきょう</rt></ruby>しやすい。</p>
+  <p id="inline">友だちに勧<b>めら</b>れて、<a href="#next" id="link">日本の映画</a>を<span>見始</span>めた。
+     改行の後も、同じ段落の
+     続きです。</p>
+  <p id="fixed" class="fixed">選択できない文章でも調べられる。</p>
+  <div id="shadow"></div>
+  <div class="vertical" id="vertical">吾輩は猫である。名前はまだ無い。どこで生れたか頓と見当がつかぬ。</div>
+  <p id="english">This paragraph has no Japanese in it at all.</p>
+  <p id="chinese" lang="zh">今天天气很好，我们去公园散步。</p>
+  <input id="field" value="日本語の入力欄">
+  <div id="late"></div>
+</article>
+<script>
+  document.getElementById('shadow').attachShadow({ mode: 'open' }).innerHTML = '<p>影の中の言葉も読める。</p>';
+  window.pageKeys = [];
+  addEventListener('keydown', (e) => pageKeys.push(e.key));
+  window.pageClicks = 0;
+  document.addEventListener('click', () => pageClicks++);
+</script>
+</body>
+</html>

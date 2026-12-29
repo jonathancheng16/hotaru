@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "capture harness",
+  "version": "1.0",
+  "minimum_chrome_version": "128",
+  "permissions": ["tabCapture", "activeTab", "offscreen", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "sw.js", "type": "module" },
+  "action": {},
+  "content_scripts": [
+    { "matches": ["http://127.0.0.1/*"], "js": ["src/subtitles/youtube-page.js"], "world": "MAIN", "run_at": "document_start" },
+    { "matches": ["http://127.0.0.1/*"], "js": ["content.js"], "run_at": "document_start" }
+  ],
+  "web_accessible_resources": [{ "resources": ["src/*"], "matches": ["<all_urls>"] }]
+}

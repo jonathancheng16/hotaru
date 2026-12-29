@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" ttp:tickRate="10000000" ttp:timeBase="media" xml:lang="ja">
+<head>
+ <styling>
+  <style xml:id="style_0" tts:fontSize="80%"/>
+  <style xml:id="style_1" tts:ruby="container"/>
+  <style xml:id="style_2" tts:ruby="base"/>
+  <style xml:id="style_3" tts:ruby="text" tts:rubyPosition="before"/>
+  <style xml:id="style_4" style="style_3 style_0"/>
+  <style xml:id="tcy" tts:textCombine="all"/>
+ </styling>
+ <layout><region xml:id="bottom" tts:writingMode="lrtb"/><region xml:id="right" tts:writingMode="tbrl"/></layout>
+</head>
+<body><div xml:space="preserve">
+ <p begin="100000000t" end="125000000t" region="bottom" xml:id="s1"><span style="style_0">この<span style="style_1"><span style="style_2">運命</span><span style="style_3">さだめ</span></span>に</span><br/><span>逆らう</span></p>
+ <p begin="130000000t" end="150000000t" region="right" xml:id="s2">︵ドアの音︶<br/>誰だ︕</p>
+ <p begin="150000000t" end="170000000t" region="right" xml:id="s3">平成<span style="tcy">29</span>年<span style="style_1"><span style="style_2">強敵</span><span style="style_4">とも</span></span></p>
+ <p begin="180000000t" end="200000000t" region="bottom" xml:id="s4">（健太）行こう</p>
+ <p begin="180000000t" end="200000000t" region="right" xml:id="s5">立入禁止</p>
+</div></body></tt>

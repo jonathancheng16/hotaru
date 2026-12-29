@@ -22,8 +22,8 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 <td><img src="docs/images/video.png" alt="A video with a message that says a card for 草 was added with a guessed meaning"></td>
 </tr>
 <tr>
-<td valign="top"><b>Point</b> at the word.<br><b>Click</b> the meaning that fits, or press <kbd>1</kbd> to <kbd>9</kbd>.</td>
-<td valign="top"><b>Point</b> at a word in the subtitle and <b>click</b> its meaning.<br>Or press <kbd>E</kbd> and keep watching. Hotaru picks the word and meaning, and marks them as a guess.</td>
+<td valign="top"><b>Point, hover, or shift-hover</b> over a word.<br><b>Click</b> the meaning that fits, or press <kbd>1</kbd> to <kbd>9</kbd>.</td>
+<td valign="top"><b>Point, hover, or shift-hover</b> over a word in the subtitle and <b>click</b> its meaning.<br>Or press <kbd>E</kbd> and keep watching. Hotaru picks the word and meaning, and marks them as a guess.</td>
 </tr>
 </table>
 
@@ -52,3 +52,5 @@ Works on Youtube, Netflix and any webpage with Japanese text.
 > For Japanese, in Chrome 128 or newer, with Anki and the AnkiConnect add-on. Hotaru isn't in the Chrome Web Store.
 
 <sub>The dictionary shown is [Jitendex](https://jitendex.org) by Stephen Kraus, CC BY-SA 4.0.</sub>
+
+## All assets and code were created by Claude Opus 5.5 and 5.6.

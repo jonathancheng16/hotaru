@@ -1,0 +1,18 @@
+WEBVTT
+
+STYLE
+::cue { color: white }
+
+NOTE a comment --> not a cue
+
+1
+00:00:01.000 --> 00:00:03.500 vertical:rl line:10%
+<c.japanese><ruby>明日<rt>あした</rt></ruby>は<ruby>雨<rp>(</rp><rt>あめ</rt><rp>)</rp></ruby></c>
+だろう
+
+2
+00:03.500 --> 00:05.000
+<v 花子>&lrm;R&amp;Bが好き<00:04.000>なの
+
+01:00:00.000 --> 01:00:02.000
+最後
